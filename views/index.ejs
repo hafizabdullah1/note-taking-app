@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Note Taking App</title>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .note-card {
+            transition: all 0.3s ease;
+        }
+
+        .note-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1); 
+        }
+    </style>
+</head>
+
+<body class="gradient-bg min-h-screen py-8 px-4">
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-white mb-2">📝 Note Taking App</h1>
+            <p class="text-white/80">Capture your thoughts and ideas</p>
+        </div>
+
+        <!-- Create Note Form -->
+        <div class="glass-effect rounded-2xl p-8 mb-10 shadow-xl">
+            <h2 class="text-2xl font-semibold mb-6 text-gray-800 flex items-center">
+                <span class="mr-3">✏️</span>
+                Create New Note
+            </h2>
+
+            <form action="/note" method="POST" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+                    <input type="text" name="title" placeholder="Enter your title" required
+                        class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Note</label>
+                    <textarea name="note" placeholder="Enter your note" required rows="4"
+                        class="w-full border-2 border-gray-200 rounded-xl px-4 py-3 text-gray-700 resize-none focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all"></textarea>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold py-3 px-6 rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl">
+                    <span class="mr-2">➕</span>
+                    Add Note
+                </button>
+            </form>
+        </div>
+
+        <!-- Notes Section Header -->
+        <div class="mb-6">
+            <h2 class="text-2xl font-semibold text-white flex items-center">
+                <span class="mr-3">📋</span>
+                Your Notes
+            </h2>
+        </div>
+
+        <!-- Notes Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <% notes.forEach(function(note) { %>
+                <div class="note-card glass-effect rounded-2xl p-6 shadow-lg">
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-semibold text-gray-800 text-lg truncate pr-2">
+                            <%= note %>
+                        </h3>
+                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-1 rounded-full whitespace-nowrap">
+                            Just now
+                        </span>
+                    </div>
+
+                    <div class="flex justify-between items-center">
+                        <a href="/note/<%= note.id || note %>"
+                            class="text-blue-600 hover:text-blue-800 font-medium text-sm transition-colors flex items-center">
+                            <span class="mr-1">📖</span>
+                            View Note
+                        </a>
+
+                        <!-- In progress -->
+                        <!-- <div class="flex space-x-3">
+                            <button class="text-gray-400 hover:text-blue-500 transition-colors" title="Edit">
+                                <span class="text-sm">✏️</span>
+                            </button>
+                            <button class="text-gray-400 hover:text-red-500 transition-colors" title="Delete">
+                                <span class="text-sm">🗑️</span>
+                            </button>
+                        </div> -->
+                    </div>
+                </div>
+                <% }); %>
+        </div>
+
+        <!-- Empty State -->
+        <% if (notes.length===0) { %>
+            <div class="text-center py-16">
+                <div class="text-6xl mb-4">📝</div>
+                <h3 class="text-xl font-semibold text-white mb-2">No notes yet</h3>
+                <p class="text-white/70">Create your first note using the form above!</p>
+            </div>
+            <% } %>
+    </div>
+</body>
+
+</html>
